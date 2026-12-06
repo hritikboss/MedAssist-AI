@@ -15,9 +15,17 @@ load_dotenv()
 st.set_page_config(page_title="MedAssist AI", page_icon="🩺", layout="centered")
 
 # ── Single shared AI client (not recreated every rerun) ────────────────────
+# @st.cache_resource
+# def get_ai_client():
+#     return ChatGroq(model="llama-3.1-8b-instant", temperature=0)
+
+# ai_brain = get_ai_client()
 @st.cache_resource
 def get_ai_client():
-    return ChatGroq(model="llama-3.1-8b-instant", temperature=0)
+    return ChatGroq(
+        model="openai/gpt-oss-20b",
+        temperature=0
+    )
 
 ai_brain = get_ai_client()
 
